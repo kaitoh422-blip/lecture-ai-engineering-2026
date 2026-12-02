@@ -71,3 +71,20 @@ variable "log_retention_days" {
   type        = number
   default     = 7
 }
+
+variable "stable_version" {
+  description = "エイリアスliveが主に指すバージョン（Blue）。nullのときは最新のバージョン"
+  type        = string
+  default     = null
+}
+
+variable "canary_weight" {
+  description = "最新のバージョン（Green）に振り分ける割合（0以上1未満）"
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.canary_weight >= 0 && var.canary_weight < 1
+    error_message = "canary_weightは0以上1未満にしてください。"
+  }
+}
